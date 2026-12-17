@@ -18,6 +18,10 @@ Apply this skill when touching:
 - webview HTML/CSS/JS generation
 - graph layout and workflow visualization code
 
+For UI, interaction or workflow visualization changes, first read
+[UI conventions and evidence](references/ui.md). CLI dispatch alone does
+not require the visual rules.
+
 ## SpecForge-specific rules
 
 - Do not append more behavior to `workflowView.ts` without extracting a coherent section first when the change touches graph rendering, audit rendering, phase sections, overlay behavior, or inline script/style blocks.

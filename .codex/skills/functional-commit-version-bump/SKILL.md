@@ -1,6 +1,6 @@
 ---
 name: functional-commit-version-bump
-description: Use in this repository after completing any new functionality or functional subtask. Enforces a functional commit for the delivered change, followed by a separate version bump using the repository's versionbumper tool and its own independent commit.
+description: Apply SpecForge commit, version and marketplace rules before compiler-bearing validation or when completing a functional task or subtask.
 ---
 
 # Functional Commit And Version Bump
@@ -11,12 +11,23 @@ This repository requires every completed functional change to close with traceab
 2. A separate version bump commit created after the functional commit.
 3. Local plugin marketplace sync after the version bump, with a separate artifact/sync commit when it changes files.
 
+## Milestones
+
+A local compile or equivalent validation milestone (`npm run compile`,
+`npm run compile:ts`, `npm run test:ts`, `dotnet build`) also requires the
+dedicated bump in this delivery. Never batch with unrelated later work.
+Use [compilation-count](../../../.skills/compilation-count/SKILL.md) and
+the [local adapter](../../../.skills/compilation-count.json) before compiling.
+Allocate each unallocated successful invocation at the milestone. Static
+governance checks alone do not trigger a bump. If functional work remains
+uncommitted, report the functional and bump commit states separately.
+
 ## Functional Commit
 
 - Before committing, run the relevant validation for the touched area.
 - Stage only files that belong to the delivered change.
 - Commit with a message that includes `done`, clearly maps to the delivered outcome, and includes the GitHub issue short reference in the commit subject as `#<number>`.
-- Do not assume the issue code in the task title such as `SFF-034` is enough. The subject must contain the native GitHub reference too, for example `done #123 implement <outcome>`.
+- Do not assume the issue code in the task title such as `SFF-034` is enough. The subject must contain the native GitHub reference too, for example `#123 Added: done implementing <outcome>`.
 - Do not include version bump files in the functional commit.
 
 ## Version Bump Commit
@@ -39,7 +50,7 @@ dotnet tool run versionbumper
 5. Commit them separately with a message that includes `done` and the same GitHub issue short reference in the subject, for example:
 
 ```bash
-git commit -m "done #123 bump version after <outcome>"
+git commit -m "#123 Bumped: done updating version after <outcome>"
 ```
 
 ## Local Plugin Marketplace Sync
@@ -68,7 +79,7 @@ tools/sync-local-plugin-marketplace.sh
 6. If package artifacts or repository files changed, commit them separately with a message that includes `done` and the same GitHub issue short reference in the subject, for example:
 
 ```bash
-git commit -m "done #123 refresh plugin marketplace after <outcome>"
+git commit -m "#123 Updated: done refreshing plugin marketplace after <outcome>"
 ```
 
 ## Guardrails
